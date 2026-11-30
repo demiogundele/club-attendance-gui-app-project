@@ -15,13 +15,13 @@ class ClubMeetsDatabase:
             "member1": {
                 "id":1,
                 "username":"member1",
-                "password":"123",
+                "password":self.password_hide("123"),
                 "role": "member"
             },
             "exec1": {
                 "id":2,
                 "username":"exec1",
-                "password":"321",
+                "password":self.password_hide("321"),
                 "role": "executive"
             },
         }
