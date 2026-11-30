@@ -8,6 +8,7 @@ The university club attendance manager application, Club Meets, allows club exec
 - Kiana: Members events page
 - Fatima: Roster page
 - Delilah: Personal attendance page (members)
+- All: Colour theme/layout 
 
 # Tech Stack 
 - Python
