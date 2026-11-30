@@ -45,8 +45,8 @@ class ClubMeetsHome(tk.Tk):
             self.main_frame,
             text="Welcome to",
             font=FONTS["subtitle"],
+            fg=COLORS["subtitle"],
             bg=COLORS["bg"],
-            fg=COLORS["fg"],
         ). pack(pady=(40, 5))
         tk.Label(
             self.main_frame,
