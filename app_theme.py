@@ -11,6 +11,8 @@ COLORS = {
     "primary": "#C6DEF1",
     "subtitle": "#6B6578",
     "page_header": "#3A3545",
+    "success": "#C9E4DE",
+    "accent": "#F2C6DE"
 }
 
 FONTS = {
