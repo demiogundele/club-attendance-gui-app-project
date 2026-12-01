@@ -7,4 +7,231 @@ Their responses will be saved to the database and updated accordingly.
 # Kiana - Members events page (RSVP, “Going” / “Not Going”)
 
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import ttk, messagebox
+import sqlite3
+from app_theme import COLORS, FONTS
+
+
+class MemberEventsPage:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Club Meets - Member Events")
+        self.root.geometry("900x600")
+        self.root.configure(bg=COLORS["bg"])
+
+        self.db_path = "club_meets.db"
+        self.member_id = 1
+        self.selected_event_id = None
+
+        self.create_database()
+        self.create_page()
+        self.load_events()
+
+    def create_database(self):
+        connection = sqlite3.connect(self.db_path)
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS events (
+                event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT,
+                event_date TEXT,
+                event_time TEXT,
+                location TEXT
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS rsvps (
+                member_id INTEGER,
+                event_id INTEGER,
+                response TEXT,
+                PRIMARY KEY (member_id, event_id)
+            )
+        """)
+
+        cursor.execute("SELECT * FROM events")
+        events = cursor.fetchall()
+
+        if len(events) == 0:
+            cursor.execute("""
+                INSERT INTO events (name, event_date, event_time, location)
+                VALUES (?, ?, ?, ?)
+            """, ("Event #1 - Social Club", "2026-12-10", "2:00 PM", "Student Centre - Presentation Room"))
+
+            cursor.execute("""
+                INSERT INTO events (name, event_date, event_time, location)
+                VALUES (?, ?, ?, ?)
+            """, ("Event #2 - Holiday Special", "2026-12-15", "5:00 PM", "Spigel Hall"))
+
+        connection.commit()
+        connection.close()
+
+    def create_page(self):
+        title = tk.Label(
+            self.root,
+            text="Upcoming Events",
+            font=FONTS["page_header"],
+            bg=COLORS["bg"],
+            fg=COLORS["text"]
+        )
+        title.pack(pady=20)
+
+        subtitle = tk.Label(
+            self.root,
+            text="Select an event and let us know if you are attending!",
+            font=FONTS["subtitle"],
+            bg=COLORS["bg"],
+            fg=COLORS["subtitle"]
+        )
+        subtitle.pack(pady=5)
+
+        self.event_table = ttk.Treeview(
+            self.root,
+            columns=("Name", "Date", "Time", "Location", "RSVP"),
+            show="headings",
+            height=12
+        )
+
+        self.event_table.heading("Name", text="Event")
+        self.event_table.heading("Date", text="Date")
+        self.event_table.heading("Time", text="Time")
+        self.event_table.heading("Location", text="Location")
+        self.event_table.heading("RSVP", text="My Response")
+
+        self.event_table.column("Name", width=200)
+        self.event_table.column("Date", width=130)
+        self.event_table.column("Time", width=120)
+        self.event_table.column("Location", width=180)
+        self.event_table.column("RSVP", width=130)
+
+        self.event_table.pack(pady=20, padx=20, fill="x")
+        self.event_table.bind("<<TreeviewSelect>>", self.select_event)
+
+        style = ttk.Style()
+        style.theme_use("clam")
+
+        style.configure("Treeview", background=COLORS["main"], fieldbackground=COLORS["main"],
+                        foreground=COLORS["text"], rowheight=25, font=FONTS["body"])
+
+        style.configure("Treeview.Heading", background=COLORS["fg"], foreground=COLORS["text"], font=FONTS["label"],
+                        padding=8, relief="flat")
+
+        style.map("Treeview", background=[("selected", COLORS["primary"])], foreground=[("selected", COLORS["text"])])
+
+        button_frame = tk.Frame(self.root, bg=COLORS["bg"])
+        button_frame.pack(pady=15)
+
+        going_button = tk.Button(
+            button_frame,
+            text="Going",
+            font=FONTS["button"],
+            bg=COLORS["success"],
+            fg=COLORS["text"],
+            command=lambda: self.save_rsvp("Going")
+        )
+        going_button.pack(side="left", padx=10)
+
+        not_going_button = tk.Button(
+            button_frame,
+            text="Not Going",
+            font=FONTS["button"],
+            bg=COLORS["accent"],
+            fg=COLORS["text"],
+            command=lambda: self.save_rsvp("Not Going")
+        )
+        not_going_button.pack(side="left", padx=10)
+
+        refresh_button = tk.Button(
+            button_frame,
+            text="Refresh Events",
+            font=FONTS["button"],
+            bg=COLORS["primary"],
+            fg=COLORS["text"],
+            command=self.load_events
+        )
+        refresh_button.pack(side="left", padx=10)
+
+    def load_events(self):
+        for item in self.event_table.get_children():
+            self.event_table.delete(item)
+
+        connection = sqlite3.connect(self.db_path)
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT events.event_id, events.name, events.event_date,
+            events.event_time, events.location, rsvps.response
+            FROM events
+            LEFT JOIN rsvps
+            ON events.event_id = rsvps.event_id
+            AND rsvps.member_id = ?
+        """, (self.member_id,))
+
+        events = cursor.fetchall()
+        connection.close()
+
+        for event in events:
+            response = event[5]
+
+            if response == None:
+                response = "No response"
+
+            self.event_table.insert(
+                "",
+                "end",
+                iid=str(event[0]),
+                values=(event[1], event[2], event[3], event[4], response)
+            )
+
+    def select_event(self, event):
+        selected = self.event_table.selection()
+
+        if selected:
+            self.selected_event_id = int(selected[0])
+
+    def save_rsvp(self, response):
+        if self.selected_event_id == None:
+            messagebox.showwarning(
+                "Select an Event",
+                "Please select an event first."
+            )
+            return
+
+        connection = sqlite3.connect(self.db_path)
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT * FROM rsvps
+            WHERE member_id = ? AND event_id = ?
+        """, (self.member_id, self.selected_event_id))
+
+        existing_rsvp = cursor.fetchone()
+
+        if existing_rsvp:
+            cursor.execute("""
+                UPDATE rsvps
+                SET response = ?
+                WHERE member_id = ? AND event_id = ?
+            """, (response, self.member_id, self.selected_event_id))
+        else:
+            cursor.execute("""
+                INSERT INTO rsvps (member_id, event_id, response)
+                VALUES (?, ?, ?)
+            """, (self.member_id, self.selected_event_id, response))
+
+        connection.commit()
+        connection.close()
+
+        messagebox.showinfo(
+            "RSVP Saved",
+            "Your response has been saved!"
+        )
+
+        self.load_events()
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = MemberEventsPage(root)
+    root.mainloop()
