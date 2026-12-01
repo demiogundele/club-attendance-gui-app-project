@@ -17,6 +17,7 @@ https://medium.com/@moinahmedbgbn/a-basic-login-system-with-python-746a64dc88d6
 """
 
 import tkinter as tk
+from PIL import Image, ImageTk
 from app_theme import COLORS, FONTS
 from database import ClubMeetsDatabase
 
@@ -30,6 +31,12 @@ class ClubMeetsHome(tk.Tk):
         self.geometry("800x600")
         self.resizable(True, True)
         self.configure(bg=COLORS["bg"])
+        bg_img = Image.open("uoft.jpg")
+        bg_img = bg_img.resize((800,600))
+        self.bg_pic = ImageTk.PhotoImage(bg_img)
+
+        self.bg_label = tk.Label(self, image=self.bg_pic)
+        self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
 
         # Database connection
         self.db = ClubMeetsDatabase()
@@ -39,7 +46,7 @@ class ClubMeetsHome(tk.Tk):
 
         # Home page and Login page frame
         self.main_frame = tk.Frame(self, bg=COLORS["bg"])
-        self.main_frame.pack(fill="both", expand=True)
+        self.main_frame.place(relx=0.5, rely=0.5, anchor="center")
 
         tk.Label(
             self.main_frame,
@@ -87,7 +94,7 @@ class ClubMeetsHome(tk.Tk):
             text="Login",
             font=FONTS["button"],
             bg=COLORS["primary"],
-            fg=COLORS["text"],
+            fg=COLORS["fg"],
             width=10,
             command=self.login,
         ).pack(pady=10)
@@ -112,14 +119,14 @@ class ClubMeetsHome(tk.Tk):
             return
 
         self.current_user = user
-        self.main_frame.pack_forget() # hides the login screen
+        self.main_frame.place_forget() # hides the login screen
 
-        if user["role"] == "executive":
+        if user["role"].lower() == "executive":
             self.current_page = ExecutivesPage(parent=self, controller=self)
         else:
             self.current_page = MembersPage(parent=self, controller=self)
 
-        self.current_page.pack(fill="both", expand=True)
+        self.current_page.place(relx=0.5, rely=0.5, anchor="center")
 
     def logout(self):
         """
@@ -135,7 +142,7 @@ class ClubMeetsHome(tk.Tk):
             user_entry.delete(0, tk.END)
         self.error_message.config(text="")
 
-        self.main_frame.pack(fill="both", expand=True)
+        self.main_frame.place(relx=0.5, rely=0.5, anchor="center")
 
 
 class MembersPage(tk.Frame):
@@ -149,7 +156,7 @@ class MembersPage(tk.Frame):
         tk.Label(
             self,
             text=f"Welcome to Club Meets Members Home, {controller.current_user['username']}",
-            font=FONTS["page_header"],
+            font=FONTS["title"],
             bg=COLORS["bg"],
             fg=COLORS["text"],
             wraplength=700,
@@ -178,7 +185,7 @@ class ExecutivesPage(tk.Frame):
         tk.Label(
             self,
             text=f"Welcome to Club Meets Executive Home, {controller.current_user['username']}",
-            font=FONTS["page_header"],
+            font=FONTS["title"],
             bg=COLORS["bg"],
             fg=COLORS["text"],
             wraplength=700,
