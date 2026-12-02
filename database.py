@@ -1,7 +1,7 @@
 """
 Fatima - database file for roster page
 
-This sotres everything everything the app needs (members, events, RSVPs and attendance).
+This stores everything the app needs (members, events, RSVPs and attendance).
 
 Sources:
 https://medium.com/@moinahmedbgbn/a-basic-login-system-with-python-746a64dc88d6
