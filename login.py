@@ -146,13 +146,15 @@ class ClubMeetsHome(tk.Tk):
 
         self.main_frame.place(relx=0.5, rely=0.5, anchor="center")
 
-    def resize_bg_image(self, event):
+    def resize_bg_image(self, size):
         """
         This method resizes the background image whenever the size of the window changes.
         """
-        if event.widget != self or event.width <= 1 or event.height <= 1:
+        if size.widget != self or size.width <= 1 or size.height <= 1:
             return
-        resized_img = self.bg_img.resize((event.width, event.height), Image.Resampling.LANCZOS)
+        # calling resize method on the current image object, then applied the Lanczos resampling filter to calculate
+        # the new pixel colours for the new generated resized image
+        resized_img = self.bg_img.resize((size.width, size.height), Image.Resampling.LANCZOS)
         self.bg_pic = ImageTk.PhotoImage(resized_img)
         self.bg_label.config(image=self.bg_pic)
 
@@ -213,7 +215,6 @@ class ExecutivesPage(tk.Frame):
             font=FONTS["button"],
             command=controller.logout,
         ).pack(pady=20)
-
 
 
 if __name__ == "__main__":
