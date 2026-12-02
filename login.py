@@ -31,12 +31,14 @@ class ClubMeetsHome(tk.Tk):
         self.geometry("800x600")
         self.resizable(True, True)
         self.configure(bg=COLORS["bg"])
-        bg_img = Image.open("uoft.jpg")
-        bg_img = bg_img.resize((800,600))
-        self.bg_pic = ImageTk.PhotoImage(bg_img)
 
-        self.bg_label = tk.Label(self, image=self.bg_pic)
+        self.bg_img = Image.open("uoft.jpg")
+        self.bg_pic = None
+
+        self.bg_label = tk.Label(self, bd=0)
         self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+        self.bind("<Configure>", self.resize_bg_image)
 
         # Database connection
         self.db = ClubMeetsDatabase()
@@ -54,14 +56,14 @@ class ClubMeetsHome(tk.Tk):
             font=FONTS["subtitle"],
             fg=COLORS["subtitle"],
             bg=COLORS["bg"],
-        ). pack(pady=(40, 5))
+        ). pack(pady=(40, 5), padx=40)
         tk.Label(
             self.main_frame,
             text="Club Meets",
             font=FONTS["page_header"],
             bg=COLORS["bg"],
             fg=COLORS["page_header"],
-        ).pack(pady=(0, 20))
+        ).pack(pady=(0, 20), padx=40)
 
         fields = ["Username", "Password"]
         self.entries = {}
@@ -143,6 +145,16 @@ class ClubMeetsHome(tk.Tk):
         self.error_message.config(text="")
 
         self.main_frame.place(relx=0.5, rely=0.5, anchor="center")
+
+    def resize_bg_image(self, event):
+        """
+        This method resizes the background image whenever the size of the window changes.
+        """
+        if event.widget != self or event.width <= 1 or event.height <= 1:
+            return
+        resized_img = self.bg_img.resize((event.width, event.height), Image.Resampling.LANCZOS)
+        self.bg_pic = ImageTk.PhotoImage(resized_img)
+        self.bg_label.config(image=self.bg_pic)
 
 
 class MembersPage(tk.Frame):
