@@ -155,7 +155,7 @@ class ClubMeetsHome(tk.Tk):
             self.current_page.destroy()
 
         if self.current_user["role"].lower() == "executive":
-            self.current_page = ExecutiveAttendancePage(parent=self, controller=self)
+            self.current_page = ExecutivesPage(parent=self, controller=self)
         else:
             self.current_page = MembersPage(parent=self, controller=self)
 
