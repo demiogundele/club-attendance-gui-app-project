@@ -10,7 +10,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from app_theme import COLORS, FONTS
-from models import ROLE_MEMBER, ROLE_EXECUTIVE
+from models import ROLE_EXECUTIVE
 
 def display_attendance(db, member_id, table, summary_label):
     """Calculate attendance stats and display attendance records."""
@@ -39,7 +39,7 @@ def display_attendance(db, member_id, table, summary_label):
         f"Total Attendance: {percentage:.1f}   "
     ))
 
-    #Clear old records
+    # Clear old records
     for item in table.get_children():
         table.delete(item)
 
@@ -89,7 +89,7 @@ class MemberAttendancePage(tk.Frame):
                  fg=COLORS["text"]).pack(pady=10)
 
         self.table = ttk.Treeview(self,
-                                  columns=("Events", "Date", "Status"),
+                                  columns=("Event", "Date", "Status"),
                                   show="headings",
                                   height=10)
 
@@ -182,7 +182,7 @@ class ExecutiveAttendancePage(tk.Frame):
                  fg=COLORS["text"]).pack(pady=10)
 
         self.table = ttk.Treeview(self,
-                                  columns=("Events", "Date", "Status"),
+                                  columns=("Event", "Date", "Status"),
                                   show="headings",
                                   height=10)
 
@@ -236,6 +236,3 @@ class ExecutiveAttendancePage(tk.Frame):
             self.table,
             self.summary_label
         )
-
-
-

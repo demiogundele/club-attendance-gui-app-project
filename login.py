@@ -20,6 +20,7 @@ import tkinter as tk
 from PIL import Image, ImageTk
 from app_theme import COLORS, FONTS
 from database import ClubMeetsDatabase
+from attendance_page import MemberAttendancePage, ExecutiveAttendancePage
 
 class ClubMeetsHome(tk.Tk):
     """
@@ -130,6 +131,36 @@ class ClubMeetsHome(tk.Tk):
 
         self.current_page.place(relx=0.5, rely=0.5, anchor="center")
 
+    def show_member_attendance(self):
+        """Display member attendance page."""
+        if self.current_page:
+            self.current_page.destroy()
+
+        self.current_page = MemberAttendancePage(parent=self, controller=self)
+
+        self.current_page.place(relx=0.5, rely=0.5, anchor="center")
+
+    def show_exec_attendance(self):
+        """Display executive attendance page."""
+        if self.current_page:
+            self.current_page.destroy()
+
+        self.current_page = ExecutiveAttendancePage(parent=self, controller=self)
+
+        self.current_page.place(relx=0.5, rely=0.5, anchor="center")
+
+    def show_dashboard(self):
+        """Display dashboard according to role."""
+        if self.current_page:
+            self.current_page.destroy()
+
+        if self.current_user["role"].lower() == "executive":
+            self.current_page = ExecutiveAttendancePage(parent=self, controller=self)
+        else:
+            self.current_page = MembersPage(parent=self, controller=self)
+
+        self.current_page.place(relx=0.5, rely=0.5, anchor="center")
+
     def logout(self):
         """
         Returns to Club Meets Home/Login page and clears fields.
@@ -178,7 +209,7 @@ class MembersPage(tk.Frame):
         ).pack(pady=30, padx=20)
 
         tk.Button(self, text="View Upcoming Events & RSVP", font=FONTS["body"], width=30).pack(pady=10)
-        tk.Button(self, text="My Personal Attendance", font=FONTS["body"], width=30).pack(pady=10)
+        tk.Button(self, text="My Personal Attendance", font=FONTS["body"], width=30, command=controller.show_member_attendance).pack(pady=10)
 
         tk.Button(
             self,
@@ -206,7 +237,7 @@ class ExecutivesPage(tk.Frame):
             justify="center",
         ).pack(pady=30, padx=20)
 
-        tk.Button(self, text="Manage Events & Attendance", font=FONTS["body"], width=30).pack(pady=10)
+        tk.Button(self, text="Manage Events & Attendance", font=FONTS["body"], width=30, command=controller.show_exec_attendance).pack(pady=10)
         tk.Button(self, text="Manage Club Roster", font=FONTS["body"], width=30).pack(pady=10)
 
         tk.Button(
@@ -219,4 +250,3 @@ class ExecutivesPage(tk.Frame):
 
 if __name__ == "__main__":
     ClubMeetsHome().mainloop()
-
