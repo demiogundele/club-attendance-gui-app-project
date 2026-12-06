@@ -22,6 +22,7 @@ from app_theme import COLORS, FONTS
 from database import ClubMeetsDatabase
 from attendance_page import MemberAttendancePage, ExecutiveAttendancePage
 from member_events import MemberEventsPage
+from execevents import ExecEventsPage
 
 class ClubMeetsHome(tk.Tk):
     """
@@ -171,6 +172,15 @@ class ClubMeetsHome(tk.Tk):
 
         self.current_page.place(relx=0.5, rely=0.5, anchor="center")
 
+    def show_exec_events(self):
+        """Display executive events management page."""
+        if self.current_page:
+            self.current_page.destroy()
+
+        self.current_page = ExecEventsPage(parent=self, controller=self)
+
+        self.current_page.place(relx=0.5, rely=0.5, anchor="center")
+
     def logout(self):
         """
         Returns to Club Meets Home/Login page and clears fields.
@@ -247,7 +257,8 @@ class ExecutivesPage(tk.Frame):
             justify="center",
         ).pack(pady=30, padx=20)
 
-        tk.Button(self, text="Manage Events & Attendance", font=FONTS["body"], width=30, command=controller.show_exec_attendance).pack(pady=10)
+        tk.Button(self, text="Manage Events", font=FONTS["body"], width=30, command=controller.show_exec_events).pack(pady=10)
+        tk.Button(self, text="Manage Attendance", font=FONTS["body"], width=30, command=controller.show_exec_attendance).pack(pady=10)
         tk.Button(self, text="Manage Club Roster", font=FONTS["body"], width=30).pack(pady=10)
 
         tk.Button(
