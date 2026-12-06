@@ -21,6 +21,7 @@ from PIL import Image, ImageTk
 from app_theme import COLORS, FONTS
 from database import ClubMeetsDatabase
 from attendance_page import MemberAttendancePage, ExecutiveAttendancePage
+from member_events import MemberEventsPage
 
 class ClubMeetsHome(tk.Tk):
     """
@@ -140,6 +141,15 @@ class ClubMeetsHome(tk.Tk):
 
         self.current_page.place(relx=0.5, rely=0.5, anchor="center")
 
+    def show_member_event(self):
+        """Display member events page."""
+        if self.current_page:
+            self.current_page.destroy()
+
+        self.current_page = MemberEventsPage(parent=self, controller=self)
+
+        self.current_page.place(relx=0.5, rely=0.5, anchor="center")
+
     def show_exec_attendance(self):
         """Display executive attendance page."""
         if self.current_page:
@@ -208,7 +218,7 @@ class MembersPage(tk.Frame):
             justify="center",
         ).pack(pady=30, padx=20)
 
-        tk.Button(self, text="View Upcoming Events & RSVP", font=FONTS["body"], width=30).pack(pady=10)
+        tk.Button(self, text="View Upcoming Events & RSVP", font=FONTS["body"], width=30, command=controller.show_member_event).pack(pady=10)
         tk.Button(self, text="My Personal Attendance", font=FONTS["body"], width=30, command=controller.show_member_attendance).pack(pady=10)
 
         tk.Button(
