@@ -27,12 +27,10 @@ class MemberEventsPage(tk.Frame):
         top = tk.Frame(self, bg=COLORS["bg"])
         top.pack(fill="x", padx=20, pady=15)
 
-        tk.Button(
-            top,
-            text="< Back",
-            font=FONTS["body"],
-            command=self.go_back
-        ).pack(side="left")
+        tk.Button(self,
+                  text="Back to Dashboard",
+                  font=FONTS["button"],
+                  command=self.controller.show_dashboard).pack(pady=10)
 
         tk.Label(
             self,
@@ -170,6 +168,3 @@ class MemberEventsPage(tk.Frame):
         self.db.set_rsvp(self.member_id, self.selected_event_id, response)
         messagebox.showinfo("RSVP Saved","Your response has been saved.")
         self.load_events()
-
-    def go_back(self):
-        self.controller.show_home()
