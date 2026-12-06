@@ -7,7 +7,7 @@ The university club attendance manager application, Club Meets, allows club exec
 - Demi: Login page, Executive events management page
 - Kiana: Members events page
 - Fatima: Roster page
-- Delilah: Personal attendance page (members)
+- Delilah: Personal attendance page, attendance tracking
 - All: Colour theme/layout 
 
 # Tech Stack 
