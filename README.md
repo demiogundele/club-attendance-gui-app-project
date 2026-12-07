@@ -4,11 +4,11 @@
 The university club attendance manager application, Club Meets, allows club executives to track attendance for events and meetings in one place – a more efficient alternative to paper or multi-sheet Excel files. Club Meets allows executives to create events, record attendance, and review participation, while members can view upcoming events and RSVP. A successful version of Club Meets will provide a functional, user-friendly application that simplifies university club management. Executives should be able to efficiently manage members, create events, record attendance, and monitor participation. Members should be able to view upcoming events, RSVP, and track their personal attendance. The application should have a clear and consistent interface, reliable data storage, and accurate attendance calculations. We aim to create a well-organized, maintainable code with appropriate error handling and automated tests to ensure the application functions reliably.
 
 # Contribution
-- Demi: Login page, Executive events management page
-- Kiana: Members events page
-- Fatima: Roster page
-- Delilah: Personal attendance page, attendance tracking
-- All: Colour theme/layout 
+- Demi: Login page, Executive events management page (login.py, execevents.py)
+- Kiana: Members events page (member_events.py)
+- Fatima: Roster page (models.py, roster.py, database.py)
+- Delilah: Personal attendance page, attendance tracking (attendance_page.py)
+- All: Colour theme/layout (app_theme.py)
 
 # Tech Stack 
 - Python
