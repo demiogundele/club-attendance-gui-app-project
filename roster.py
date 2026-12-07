@@ -330,7 +330,6 @@ class RosterPage(tk.Frame):
 
     def go_back(self):
         """Goes back to the exec home page."""
-        # show_home is in Demi's login.py
         self.controller.show_dashboard()
 
 # Run this file on its own to test the roster page (logs in as exec1)
