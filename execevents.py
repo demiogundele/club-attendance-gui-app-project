@@ -8,16 +8,15 @@ on the members' events page.
 
 # General code plan notes
 """
-Need name, date, time, location, and optional poster - treeview list and slide or modal edit dialog? 
-Date/time - format will be YYYY-MM-DD hh:mm:ss, validate at Save, store as ISO text so SQL ORDER BY sorts it correctly 
+Need name, date, time, location, and optional poster - treeview list, modal edit dialog
+Date/time - format will be YYYY-MM-DD hh:mm, validate at save, store as ISO text so SQL ORDER BY sorts it correctly 
 - use Python datetime.strptime 
 Location - free-text entry 
 Event Poster with image filetypes - filedialog.askopenfilename
 Edit - select row, load into form, edit/delete not allowed until something selected, save label shows create vs 
 save changes 
 Delete - confirm with askyesno; event's RSVPs/attendance deleted too 
-Feedback - status bar and message 
-Flow: event created by exec -> shows on members page -> RSVP -> exec marks attendance -> update attendance rate 
+Feedback - status label with message 
 """
 
 import tkinter as tk
